@@ -244,3 +244,8 @@ Review photographs for private or background information before making the repos
 We thank Ryan for his guidance throughout the project. We are grateful to Param and Krishna for their sustained work throughout the final week to modify and improve the end effector. We thank the course for providing the robotic arm platform, Leo for training the computer vision model, and Codex for its extensive support throughout the project.
 
 Leo photographed the juicer training images and trained the juicer-specific model. Param and Krishna designed the CAD. Software and model weights are subject to their applicable licences; the supplied setup includes the Ultralytics licence notice.
+
+
+### Script permissions after download
+
+From the repository root, run `chmod +x portable_setup/scripts/camera_tf.sh` before starting the system.
