@@ -1,6 +1,6 @@
 # Vision-Guided Robotic Citrus Juicing
 
-> **Draft for team review.** This document describes the citrus juicing system, its operation and setup. Items marked **[Team to confirm]** remain open.
+> **Draft for team review.** This document describes the citrus juicing system, its operation and setup. Items marked remain open.
 
 ## Contents
 
