@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+build/
+build_*/
+install/
+install_*/
+log/
+config/site.env
+config/robot_kinematics.yaml
+config/camera_tf.json
+config/*.site-example.yaml
+config/*.site-example.json
