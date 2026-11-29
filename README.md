@@ -124,7 +124,7 @@ The training photographs were taken by the team. The project uses the Ultralytic
 
 ### Custom end effector
 
-The sequence includes a 0.065 m lower movement labelled as moving forks into the orange. The supplied integration script does not contain an explicit gripper open/close command. **[Final CAD files, engineering drawings, manufacturing and assembly details, photos, tool dimensions, and whether the end effector is passive or independently actuated. Confirm how it integrates with ROS and whether it was tested.]**
+The final robot-mounted end effector used by the team is available as an [STL mesh](cad/end_effector/Final_end_effector.STL). The supplied integration script includes a 0.065 m lower movement labelled as moving forks into the orange and does not contain an explicit gripper open/close command. The STL provides the final shape; editable CAD, dimensions, manufacturing and assembly details are not included here.
 
 ### Juicer assembly CAD
 
@@ -227,7 +227,7 @@ Review photographs for private or background information before making the repos
 
 ## Repository structure
 
-**[Team to replace with the actual submitted repository tree.]** This documentation draft contains `assets/` for observation photos, `cad/juicer/` for the supplied juicer CAD, `launch/` for the workstation-specific wrapper, and `portable_setup/` for the configurable application, weights and startup files. The separate handoff snapshot contains `current_system/`, `models/`, course `workspace/`, `evidence/` and historical `legacy/` components. The archived historical detectors and lid controller are separate components.
+**[Team to replace with the actual submitted repository tree.]** This documentation draft contains `assets/` for observation photos, `cad/juicer/` for the supplied juicer CAD, `cad/end_effector/` for the final end-effector STL, `launch/` for the workstation-specific wrapper, and `portable_setup/` for the configurable application, weights and startup files. The separate handoff snapshot contains `current_system/`, `models/`, course `workspace/`, `evidence/` and historical `legacy/` components. The archived historical detectors and lid controller are separate components.
 
 ## References and acknowledgements
 
@@ -249,4 +249,5 @@ Software and model weights are subject to their applicable licences; the supplie
 ### Script permissions after download
 
 From the repository root, run `chmod +x portable_setup/scripts/camera_tf.sh` before starting the system.
+
 
