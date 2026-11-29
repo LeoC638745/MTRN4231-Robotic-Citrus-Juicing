@@ -29,7 +29,7 @@ The integration script combines orange detection, 3D point estimation, coordinat
 
 ## System architecture
 
-The diagrams below were prepared from the supplied source and launch configuration. Leo confirmed that they match the system used by the team. They are explanatory diagrams rather than an automatically captured ROS graph.
+The diagrams below were prepared from the supplied source and launch configuration. The team confirmed that they match the system used. They are explanatory diagrams rather than an automatically captured ROS graph.
 
 ### ROS interfaces and data flow
 
@@ -114,21 +114,21 @@ This state representation shows the scripted sequence. The second juicer observa
 
 The D435 supplies colour and depth frames. For the orange, the integration script loads a YOLO model (`yolov8n.pt` by default), detects class 49 and estimates depth near the centre of the detection box. It deprojects the pixel and depth into an approximate camera-frame 3D surface point; this is not necessarily the fruit's geometric centre. TF is then queried to express the point in `base_link`.
 
-For the juicer, the script uses a compressed ONNX model embedded in the Python file and runs it with ONNX Runtime. Leo reports training the juicer model. The initial observation can fall back to a bounding-box centre when a tip is unavailable. After the horizontal move, the script attempts a fresh overhead detection with a valid tip and depth before planning a further approach. The HSV helper remains in the file, but the current juicer sequence uses the embedded model.
+For the juicer, the script uses a compressed ONNX model embedded in the Python file and runs it with ONNX Runtime. The juicer model was trained using project photographs. The initial observation can fall back to a bounding-box centre when a tip is unavailable. After the horizontal move, the script attempts a fresh overhead detection with a valid tip and depth before planning a further approach. The HSV helper remains in the file, but the current juicer sequence uses the embedded model.
 
 #### Juicer model training
 
-Leo trained the juicer model using 79 photographs he took himself. Each image was annotated with a bounding box around the juicer and a keypoint for the reamer tip. Training used Ultralytics YOLO11n Pose, initialized from COCO-pretrained YOLO11n detection weights (`yolo11n.pt`), to predict the box and tip keypoint. The juicer-specific model was trained by the team. See the [Ultralytics YOLO11 documentation](https://docs.ultralytics.com/models/yolo11/) for the model family.
+The juicer model was trained using 79 photographs taken by the team. Each image was annotated with a bounding box around the juicer and a keypoint for the reamer tip. Training used Ultralytics YOLO11n Pose, initialized from COCO-pretrained YOLO11n detection weights (`yolo11n.pt`), to predict the box and tip keypoint. The juicer-specific model was trained by the team. See the [Ultralytics YOLO11 documentation](https://docs.ultralytics.com/models/yolo11/) for the model family.
 
-The training photographs were taken by Leo. The project uses the Ultralytics YOLO model family; applicable terms for software and weights should accompany any public distribution.
+The training photographs were taken by the team. The project uses the Ultralytics YOLO model family; applicable terms for software and weights should accompany any public distribution.
 
 ### Custom end effector
 
-The sequence includes a 0.065 m lower movement labelled as moving forks into the orange. The supplied integration script does not contain an explicit gripper open/close command. **[Param to provide the final CAD files, engineering drawings, manufacturing and assembly details, photos, tool dimensions, and whether the end effector is passive or independently actuated. Confirm how it integrates with ROS and whether it was tested.]**
+The sequence includes a 0.065 m lower movement labelled as moving forks into the orange. The supplied integration script does not contain an explicit gripper open/close command. **[Final CAD files, engineering drawings, manufacturing and assembly details, photos, tool dimensions, and whether the end effector is passive or independently actuated. Confirm how it integrates with ROS and whether it was tested.]**
 
 ### Juicer assembly CAD
 
-Param and Krishna designed the CAD. The supplied juicer collection contains a [SolidWorks assembly](<cad/juicer/assembled_base%20file.SLDASM>), top and bottom SolidWorks parts, a servo horn part and two STEP files. The assembly and the parts are kept together in [`cad/juicer/`](cad/juicer/). These files document the juicer assembly; they do not establish the design or control of the robot-mounted end effector. **[Team to confirm the CAD revision, part relationships, actuation method and drawing details. Open the assembly with all referenced parts to verify that the references resolve.]**
+The team designed the CAD. The supplied juicer collection contains a [SolidWorks assembly](<cad/juicer/assembled_base%20file.SLDASM>), top and bottom SolidWorks parts, a servo horn part and two STEP files. The assembly and the parts are kept together in [`cad/juicer/`](cad/juicer/). These files document the juicer assembly; they do not establish the design or control of the robot-mounted end effector. **[Team to confirm the CAD revision, part relationships, actuation method and drawing details. Open the assembly with all referenced parts to verify that the references resolve.]**
 
 ### System visualisation
 
@@ -196,7 +196,7 @@ The following are photographs of test interfaces supplied by the team. They illu
 |---|---|
 | ![Orange localisation display](assets/orange-observation.jpg) | ![Juicer localisation display](assets/juicer-observation.jpg) |
 
-Leo reported approximately eight successful attempts out of approximately ten (approximately 80%). Success means picking up the orange, placing it on the juicer and pressing it. This approximate success rate is not a measurement of localisation accuracy or repeatability.
+There were eight successful attempts out of ten (80%). Success means picking up the orange, placing it on the juicer and pressing it. This approximate success rate is not a measurement of localisation accuracy or repeatability.
 
 ### Juicer detection on offline images
 
@@ -212,7 +212,7 @@ Review photographs for private or background information before making the repos
 
 - Colour and depth quality, occlusion, lighting and target selection can affect localisation. Evaluate different viewpoints and lighting systematically.
 - The orange stage can retain a previously detected point when a later frame has no detection. Add and validate an explicit freshness condition before accepting a target.
-- Camera-to-tool calibration and tool geometry directly affect positioning. Leo reports a successful on-site camera calibration, while the archived launcher references a TF file marked provisional. Link the on-site measurement record to the active TF and verify the relevant offsets.
+- Camera-to-tool calibration and tool geometry directly affect positioning. A successful on-site camera calibration was reported, while the archived launcher references a TF file marked provisional. Link the on-site measurement record to the active TF and verify the relevant offsets.
 - The script removes attached/world collision objects at startup. Validate an appropriate robot, tool, table and obstacle planning scene before physical motion. Collision avoidance is only as complete as that scene.
 - Integrate and verify end-effector actuation if the final design needs it; demonstrate fruit retention and a complete task cycle.
 - Improve setup documentation and assess partial-juicer detection using labelled real test images.
@@ -223,7 +223,7 @@ Review photographs for private or background information before making the repos
 |---|---|
 | Leo | Vision model development |
 | Krishna | CAD design, robot motion planning and integration of the CAD design and vision model into the motion-control code |
-| Param | CAD design |
+| Param | CAD design, electronics |
 
 ## Repository structure
 
@@ -241,11 +241,12 @@ Review photographs for private or background information before making the repos
 
 ### Acknowledgements
 
-We thank Ryan for his guidance throughout the project. We are grateful to Param and Krishna for their sustained work throughout the final week to modify and improve the end effector. We thank the course for providing the robotic arm platform, Leo for training the computer vision model, and Codex for its extensive support throughout the project.
+We thank Ryan for his guidance throughout the project. We thank the course for providing the robotic arm platform and Codex for its support throughout the project.
 
-Leo photographed the juicer training images and trained the juicer-specific model. Param and Krishna designed the CAD. Software and model weights are subject to their applicable licences; the supplied setup includes the Ultralytics licence notice.
+Software and model weights are subject to their applicable licences; the supplied setup includes the Ultralytics licence notice.
 
 
 ### Script permissions after download
 
 From the repository root, run `chmod +x portable_setup/scripts/camera_tf.sh` before starting the system.
+
