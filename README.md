@@ -206,7 +206,6 @@ The version-5 model was evaluated on 31 offline images processed to 640 × 480 p
 
 *Example result: the green box shows the detected juicer and the red cross shows the predicted tip.*
 
-Review photographs for private or background information before making the repository public.
 
 ## Discussion and future work
 
