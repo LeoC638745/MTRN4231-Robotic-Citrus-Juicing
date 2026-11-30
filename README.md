@@ -19,7 +19,7 @@ Small cafés preparing fresh juice during busy periods repeatedly pick up, posit
 
 Our solution uses a wrist-mounted Intel RealSense D435 camera to locate the orange and juicer. A UR5e robot uses a custom fork to handle the fruit and position it for pressing, helping reduce repetitive work during service. The task application is `CV_TO_ROBOT_5.py`.
 
-**Success criterion:** A successful run picks up the orange, places it onto the juicer and presses it. This criterion describes the intended outcome; it is not, by itself, evidence that a particular run completed successfully.
+**Success criterion:** A successful run detects and picks up an orange, detects the juicer, and lowers the robot to the planned approach position above the juicer. Powered juicing and automatic fruit ejection are not part of this criterion.
 
 The integration script combines orange detection, 3D point estimation, coordinate transforms and Cartesian motion planning. It detects the juicer and uses a second visual observation before a final approach.
 
@@ -44,7 +44,7 @@ flowchart LR
   APP -->|CollisionObject and AttachedCollisionObject| SCENE[MoveIt planning scene]
 ```
 
-The application accesses the camera with `pyrealsense2`; the final script does not publish the older detector's `/orange_follow/detections` topic.
+The application accesses the camera directly with `pyrealsense2`.
 
 | Interface | Type | Role |
 |---|---|---|
@@ -63,7 +63,7 @@ flowchart TB
     WEIGHTS[Orange YOLO weights]
     EMBED[Embedded juicer ONNX model]
     TF_CFG[Camera-to-tool TF configuration]
-    LAUNCH[Archived UR / MoveIt launcher]
+    LAUNCH[UR / MoveIt launcher]
     APP --- WEIGHTS
     APP --- EMBED
     LAUNCH --- TF_CFG
@@ -82,7 +82,7 @@ flowchart TB
   APP --> RVIZ
 ```
 
-`CV_TO_ROBOT_5.py` is a standalone integration script in the supplied snapshot. Archived course and third-party workspaces contain additional packages. The submitted repository tree is documented separately below.
+`CV_TO_ROBOT_5.py` is the project integration script. The repository structure is documented below.
 
 ### Operation and staged visual feedback
 
@@ -122,7 +122,9 @@ The training photographs were taken by the team. The project uses the Ultralytic
 
 ### Custom end effector
 
-The custom end effector holds three inserted forks. The UR5e lowers the fork tips into an orange half so that the fruit can be picked up, transported and positioned over the juicer. The robot-mounted structure is available as the [final STL mesh](cad/end_effector/Final_end_effector.STL). The older `CV_TO_ROBOT_5.py` script lowers the tool by 0.065 m during the pickup movement.
+The custom end effector holds three inserted forks. The UR5e lowers the fork tips into an orange half so that the fruit can be picked up, transported and positioned over the juicer. The robot-mounted structure is available as the [final STL mesh](cad/end_effector/Final_end_effector.STL). The `CV_TO_ROBOT_5.py` script lowers the tool by 0.065 m during the pickup movement.
+
+The design also includes a servo linked to a rod. The intended action is to extend the rod and push the orange off the forks into a bin after juicing. The servo-driven release did not operate by the end of the project; the demonstrated fruit pickup relied on the forks. The rod and servo mechanism were built, but automatic ejection remains future work.
 
 ![Photograph of the custom three-fork end effector](assets/end-effector-photo.jpg)
 
@@ -134,7 +136,7 @@ The team designed the CAD. The supplied juicer collection contains a [SolidWorks
 
 ### System visualisation
 
-The application publishes `DisplayTrajectory` and `Marker` messages for display in RViz. The archived launcher can start RViz with the UR and MoveIt setup. The image below shows the robot model and juicer in RViz.
+The application publishes `DisplayTrajectory` and `Marker` messages for display in RViz. The launcher can start RViz with the UR and MoveIt setup. The image below shows the robot model and juicer in RViz.
 
 ![RViz view of the robot and juicer](assets/system-visualisation.png)
 
@@ -186,13 +188,13 @@ Before starting, connect the robot Ethernet and D435, power on the UR5e, and sel
 bash ./start.sh
 ```
 
-This portable wrapper starts the UR driver, controller, MoveIt, RViz and camera TF, checks readiness, then starts `CV_TO_ROBOT_5.py` with the orange weights. The separately supplied `launch/start_full_system.sh` is the earlier workstation-specific launcher; its internal absolute paths must be adapted before using it elsewhere.
+This portable wrapper starts the UR driver, controller, MoveIt, RViz and camera TF, checks readiness, then starts `CV_TO_ROBOT_5.py` with the orange weights. The team confirmed the system operation on the project laboratory setup. The supplied `launch/start_full_system.sh` is a workstation-specific launcher; its internal absolute paths must be adapted before using it elsewhere.
 
 The script defaults to `execute_plan=true`; it can send trajectories to a connected robot. Planning-only mode can be requested using `execute_plan:=false`, but the code also publishes removal operations to the planning scene. In that mode, the overhead rescan is not performed, so a preview is not evidence of a full route or successful operation.
 
 The operator confirms the orange in its camera window using **Q**. In the juicer window, **Q** requests an initial fresh detection; after the horizontal move the script attempts an automatic overhead rescan. Press **Ctrl+C** in the launcher terminal to request shutdown of the processes it started; this is not an emergency stop.
 
-**Troubleshooting:** if the UR connection, MoveIt service or TF lookup is unavailable, check the configured network, controller state, workspace overlays and TF chain. The archived D435 viewer and the integration script can compete for camera access; verify which process owns the device.
+**Troubleshooting:** if the UR connection, MoveIt service or TF lookup is unavailable, check the configured network, controller state, workspace overlays and TF chain. A separate D435 viewer and the integration script can compete for camera access; check which process owns the device.
 
 ## Results and demonstration
 
@@ -202,11 +204,11 @@ The following are photographs of test interfaces supplied by the team. They illu
 |---|---|
 | ![Orange localisation display](assets/orange-observation.jpg) | ![Juicer localisation display](assets/juicer-observation.jpg) |
 
-There were eight successful attempts out of ten (80%). Success means picking up the orange, placing it on the juicer and pressing it. This approximate success rate is not a measurement of localisation accuracy or repeatability.
+Using `CV_TO_ROBOT_5.py`, eight out of ten attempts (80%) succeeded. Success meant detecting and picking up the orange, detecting the juicer, and lowering the robot to the planned approach position above the juicer. The default target is 100 mm above the detected tip. These trials did not include powered juicer rotation or servo-driven ejection. This task success rate is not a measurement of localisation accuracy or repeatability.
 
 ### Juicer detection on offline images
 
-The version-5 model was evaluated on 31 offline images processed to 640 × 480 pixels. In the reported evaluation, all 31 detection boxes achieved an intersection-over-union (IoU) of at least 0.75 against the annotated boxes, and the median tip error was 4.1 pixels. These are results on this image set; they are not a physical positioning accuracy, a robot task success rate, or a guarantee of performance under other conditions. The relationship of this set to the training images should be described alongside the evaluation protocol.
+The juicer model was evaluated on 31 offline images processed to 640 × 480 pixels. In the reported evaluation, all 31 detection boxes achieved an intersection-over-union (IoU) of at least 0.75 against the annotated boxes, and the median tip error was 4.1 pixels. The test images were different from the training images. These are results on this image set; they are not a physical positioning accuracy, a robot task success rate, or a guarantee of performance under other conditions.
 
 ![Example juicer detection with green bounding box and red predicted tip](assets/juicer-v5-detection.png)
 
@@ -215,12 +217,18 @@ The version-5 model was evaluated on 31 offline images processed to 640 × 480 p
 
 ## Discussion and future work
 
-- Colour and depth quality, occlusion, lighting and target selection can affect localisation. Evaluate different viewpoints and lighting systematically.
-- The orange stage can retain a previously detected point when a later frame has no detection. Add and validate an explicit freshness condition before accepting a target.
-- Camera-to-tool calibration and tool geometry directly affect positioning. A successful on-site camera calibration was reported, while the archived launcher references a TF file marked provisional. Link the on-site measurement record to the active TF and verify the relevant offsets.
-- The script removes attached/world collision objects at startup. Validate an appropriate robot, tool, table and obstacle planning scene before physical motion. Collision avoidance is only as complete as that scene.
-- Integrate and verify end-effector actuation if the final design needs it; demonstrate fruit retention and a complete task cycle.
-- Improve setup documentation and assess partial-juicer detection using labelled real test images.
+### Engineering challenges and decisions
+
+The initial approach used colour thresholds to locate the juicer. Changes in lighting altered its appearance and made colour-based detection unreliable, so the team trained a juicer detection and tip model using project photographs. In the team's observations, the model could still return a target when only part of the juicer was visible, provided a usable detection and depth measurement were available. The initial horizontal alignment can use an approximate box centre if the tip is unavailable; the later overhead scan requires a valid tip and rejects partial detections. This staged approach allows the system to update its planned movement when the juicer is moved, rather than relying on a fixed juicer location.
+
+A project-management lesson was to establish and demonstrate a minimum viable system earlier. Limited lab access, time and experience made it difficult to integrate and demonstrate every intended function. The team had video evidence, but did not establish a minimum viable live demonstration early enough during lab sessions. An earlier end-to-end baseline, followed by incremental additions and testing, would have given the team more time to resolve integration problems.
+
+### Future work
+
+- Add a second camera to locate the orange and juicer before the task begins. Alternatively, use the existing wrist-mounted camera to scan the table in sections, so targets can be found over a wider area. Both approaches require calibration, coverage planning and validation.
+- Complete and test the servo-driven rod so that the end effector can push the orange off the forks into a bin. Complete the juicer drive so it rotates after the orange is positioned above it. The mechanisms were built, but these functions were not operating by the end of the project.
+- Improve the freshness check for orange detections and evaluate the effect of lighting, occlusion and depth quality on localisation.
+- Verify the camera-to-tool calibration, tool geometry and collision scene for the active setup. More laboratory access would allow repeated integration tests and improvements to both the end effector and juicer.
 
 ## Contributors
 
@@ -250,7 +258,7 @@ The version-5 model was evaluated on 31 offline images processed to 640 × 480 p
     └── start.sh                      Portable startup wrapper
 ```
 
-The `portable_setup` folder contains the older application and startup configuration. Update the example configuration for the robot, camera and workstation before use.
+The `portable_setup` folder contains the project application and startup configuration. Update the example configuration for the robot, camera and workstation before use.
 
 ## References and acknowledgements
 
