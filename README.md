@@ -1,7 +1,5 @@
 # Vision-Guided Robotic Citrus Juicing
 
-> **Draft for team review.** This document describes the citrus juicing system, its operation and setup. Items marked remain open.
-
 ## Contents
 
 1. [Project overview](#project-overview)
@@ -25,7 +23,7 @@ Our solution uses a wrist-mounted Intel RealSense D435 camera to locate the oran
 
 The integration script combines orange detection, 3D point estimation, coordinate transforms and Cartesian motion planning. It detects the juicer and uses a second visual observation before a final approach.
 
-**Full-cycle video:** [Team to add an accessible video link showing the operation, visual feedback and real-time visualisation. The course suggests approximately 10–30 seconds.]
+**Full-cycle video:** [Watch the robot demonstration](https://youtu.be/i8a6A-0frZ4?si=fJ6Wxd2YIolEgO0O)
 
 ## System architecture
 
@@ -124,15 +122,23 @@ The training photographs were taken by the team. The project uses the Ultralytic
 
 ### Custom end effector
 
-The final robot-mounted end effector used by the team is available as an [STL mesh](cad/end_effector/Final_end_effector.STL). The supplied integration script includes a 0.065 m lower movement labelled as moving forks into the orange and does not contain an explicit gripper open/close command. The STL provides the final shape; editable CAD, dimensions, manufacturing and assembly details are not included here.
+The custom end effector holds three inserted forks. The UR5e lowers the fork tips into an orange half so that the fruit can be picked up, transported and positioned over the juicer. The robot-mounted structure is available as the [final STL mesh](cad/end_effector/Final_end_effector.STL). The older `CV_TO_ROBOT_5.py` script lowers the tool by 0.065 m during the pickup movement.
+
+![Photograph of the custom three-fork end effector](assets/end-effector-photo.jpg)
+
+*The assembled end effector with the inserted forks and servo mechanism.*
 
 ### Juicer assembly CAD
 
-The team designed the CAD. The supplied juicer collection contains a [SolidWorks assembly](<cad/juicer/assembled_base%20file.SLDASM>), top and bottom SolidWorks parts, a servo horn part and two STEP files. The assembly and the parts are kept together in [`cad/juicer/`](cad/juicer/). These files document the juicer assembly; they do not establish the design or control of the robot-mounted end effector. **[Team to confirm the CAD revision, part relationships, actuation method and drawing details. Open the assembly with all referenced parts to verify that the references resolve.]**
+The team designed the CAD. The supplied juicer collection contains a [SolidWorks assembly](<cad/juicer/assembled_base%20file.SLDASM>), top and bottom SolidWorks parts, a servo horn part and two STEP files. The assembly and the parts are kept together in [`cad/juicer/`](cad/juicer/). These files document the juicer assembly; they do not establish the design or control of the robot-mounted end effector.
 
 ### System visualisation
 
-The application publishes `DisplayTrajectory` and `Marker` messages that can be displayed in RViz. The archived launcher can start RViz with the UR and MoveIt setup. **[Team to confirm that the final live RViz view displays the robot, end effector and object interaction during the real operation; provide a screenshot or video.]**
+The application publishes `DisplayTrajectory` and `Marker` messages for display in RViz. The archived launcher can start RViz with the UR and MoveIt setup. The image below shows the robot model and juicer in RViz.
+
+![RViz view of the robot and juicer](assets/system-visualisation.png)
+
+*RViz view showing the robot model, juicer and interactive markers.*
 
 ### Closed-loop operation
 
@@ -226,7 +232,25 @@ The version-5 model was evaluated on 31 offline images processed to 640 × 480 p
 
 ## Repository structure
 
-**[Team to replace with the actual submitted repository tree.]** This documentation draft contains `assets/` for observation photos, `cad/juicer/` for the supplied juicer CAD, `cad/end_effector/` for the final end-effector STL, `launch/` for the workstation-specific wrapper, and `portable_setup/` for the configurable application, weights and startup files. The separate handoff snapshot contains `current_system/`, `models/`, course `workspace/`, `evidence/` and historical `legacy/` components. The archived historical detectors and lid controller are separate components.
+```text
+.
+├── README.md                         Project documentation
+├── assets/                           Photographs and visualisation images
+├── cad/
+│   ├── end_effector/                 Final end-effector STL
+│   └── juicer/                       Juicer assembly, part and STEP files
+├── launch/                           Workstation-specific launcher
+└── portable_setup/
+    ├── app/                          CV_TO_ROBOT_5.py application
+    ├── config/                       Example site, robot and camera settings
+    ├── docs/                         Environment, model and licence information
+    ├── launch/                       UR and MoveIt launch configuration
+    ├── models/                       Orange detection weights
+    ├── scripts/                      Robot and camera startup scripts
+    └── start.sh                      Portable startup wrapper
+```
+
+The `portable_setup` folder contains the older application and startup configuration. Update the example configuration for the robot, camera and workstation before use.
 
 ## References and acknowledgements
 
