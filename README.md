@@ -122,9 +122,9 @@ The training photographs were taken by the team. The project uses the Ultralytic
 
 ### Custom end effector
 
-The custom end effector holds three inserted forks. The UR5e lowers the fork tips into an orange half so that the fruit can be picked up, transported and positioned over the juicer. The robot-mounted structure is available as the [final STL mesh](cad/end_effector/Final_end_effector.STL). The `CV_TO_ROBOT_5.py` script lowers the tool by 0.065 m during the pickup movement.
+The custom end effector holds three inserted forks, secured to the 3D-printed CAD structure with super glue, as shown in the photograph below. The UR5e lowers the fork tips into an orange half so that the fruit can be picked up, transported and positioned over the juicer. The robot-mounted structure is available as the [final STL mesh](cad/end_effector/Final_end_effector.STL). The `CV_TO_ROBOT_5.py` script lowers the tool by 0.065 m during the pickup movement.
 
-The design also includes a servo linked to a rod. The intended action is to extend the rod and push the orange off the forks into a bin after juicing. The servo-driven release did not operate by the end of the project; the demonstrated fruit pickup relied on the forks. The rod and servo mechanism were built, but automatic ejection remains future work.
+The design also includes a servo linked to a rod. The intended action is for the servo to move the central rod and push the orange off the forks into a bin after juicing. The servo-driven release did not operate by the end of the project; the demonstrated fruit pickup relied on the forks. The rod and servo mechanism were built, but automatic ejection remains future work.
 
 ![Photograph of the custom three-fork end effector](assets/end-effector-photo.jpg)
 
@@ -239,7 +239,7 @@ The following are photographs of test interfaces supplied by the team. They illu
 |---|---|
 | ![Orange localisation display](assets/orange-observation.jpg) | ![Juicer localisation display](assets/juicer-observation.jpg) |
 
-Using `CV_TO_ROBOT_5.py`, eight out of ten attempts (80%) succeeded. Success meant detecting and picking up the orange, detecting the juicer, and lowering the robot to the planned approach position above the juicer. The default target is 100 mm above the detected tip. These trials did not include powered juicer rotation or servo-driven ejection. This task success rate is not a measurement of localisation accuracy or repeatability.
+Using `CV_TO_ROBOT_5.py`, eight out of ten attempts (80%) succeeded. Success meant detecting and picking up the orange, detecting the juicer, and lowering the robot to the planned approach position above the juicer. The default target is 100 mm above the detected tip. In the two unsuccessful attempts, the team observed a pixel-level error when locating the juicer tip after the juicer had been moved. The error was not quantified for those two attempts. These trials did not include powered juicer rotation or servo-driven ejection. This task success rate is not a measurement of localisation accuracy or repeatability.
 
 ### Juicer detection on offline images
 
@@ -315,6 +315,7 @@ Software and model weights are subject to their applicable licences; the supplie
 ### Script permissions after download
 
 From the repository root, run `chmod +x portable_setup/scripts/camera_tf.sh` before starting the system.
+
 
 
 
