@@ -102,5 +102,6 @@ In the orange window press **Q** to lock the target. In the juicer window press 
 - **Camera unavailable:** verify that exactly one intended D435 is connected and no other program owns it.
 - **Camera TF missing:** verify the configured TF JSON, frame tree and publisher; the launcher does not perform calibration.
 
-Additional site-specific and reproducibility notes are listed in `docs/TO_CONFIRM.md`.
+For site-specific configuration and model provenance, see `docs/LOCAL_ENVIRONMENT.md` and `docs/MODEL_AND_SOURCE_PROVENANCE.md`.
+
 
