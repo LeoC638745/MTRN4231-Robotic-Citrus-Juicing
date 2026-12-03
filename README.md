@@ -44,7 +44,22 @@ flowchart LR
   APP -->|CollisionObject and AttachedCollisionObject| SCENE[MoveIt planning scene]
 ```
 
-The application accesses the camera directly with `pyrealsense2`.
+The application accesses the camera directly with `pyrealsense2`; the D435 is therefore a hardware input in this diagram, not a separate ROS camera node for this workflow.
+
+#### Main nodes and components
+
+| Node or component | Function in this system |
+|---|---|
+| `/cartesian_orange_squeezer_demo` | The project application reads colour and depth, detects the orange and juicer, transforms target points to `base_link`, requests Cartesian paths and submits trajectories. It also publishes visualisation markers and planning-scene updates. |
+| `/move_group` | MoveIt provides the Cartesian path service and trajectory execution action used by the application. It uses the configured robot model and planning scene. |
+| UR driver and `/controller_manager` | Connect ROS 2 control to the UR5e and manage the robot controllers. On the configured real-robot launch, `scaled_joint_trajectory_controller` is selected for trajectory execution. |
+| Joint-state broadcaster and robot-state publisher | Joint states and the robot model provide the moving robot-frame transforms used by MoveIt, RViz and TF lookups. |
+| `/camera_tool_tf_provisional` | The configured static transform publisher supplies the measured `tool0 → camera_color_optical_frame` relationship. It reads the site-specific transform file; it does not perform calibration. |
+| `/rviz2_moveit` | RViz displays the robot model, planning scene, target markers and published trajectory previews. |
+
+The portable launcher starts these components and the application after its readiness checks. Node availability and names can vary with launch configuration; this table describes the supplied configuration, not a live node capture. MoveIt Servo is disabled by the supplied robot launcher. The application uses standard ROS 2 and MoveIt interface types rather than project-defined message types.
+
+**Task data flow:** D435 colour and depth → orange or juicer detection → camera-frame 3D point → TF transform to `base_link` → Cartesian path request → trajectory execution. For the juicer, a second overhead observation updates the target between movement stages.
 
 | Interface | Type | Role |
 |---|---|---|
@@ -321,6 +336,7 @@ Software and model weights are subject to their applicable licences; the supplie
 ### Script permissions after download
 
 From the repository root, run `chmod +x portable_setup/scripts/camera_tf.sh` before starting the system.
+
 
 
 
