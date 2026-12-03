@@ -1,6 +1,6 @@
 # MTRN4231 UR5e Vision — Installation and Setup
 
-This repository template contains the orange/juicer vision application and a configurable launcher for the UR5e project. It is based on an Ubuntu system that has run earlier project code. **The portable launcher and the complete installation have only been statically checked; they have not been tested on a new computer or with a robot.**
+This repository contains the orange/juicer vision application and a configurable launcher for the UR5e project. The team reports that the system and portable startup method were checked on the project laboratory setup. The example installation for a new computer still requires the course workspace and site-specific configuration.
 
 `CV_TO_ROBOT_5.py` defaults to `execute_plan:=true`. The launcher starts a real robot driver, and the application can request real movement after operator confirmation. Follow the lab's operating procedures and verify the target installation before use.
 
@@ -78,7 +78,7 @@ On the source computer the workspace was sourced after `/opt/ros/humble/setup.ba
 
    Replace the path with `VISION_PYTHON`. This checks imports only; it does not test the camera, robot, TF, planning or GPU.
 
-The portable MoveIt launch copy is configured to use `ROBOT_KINEMATICS_FILE` for its robot description, as is the UR driver. The previous local MoveIt launch used default UR kinematics while the driver used a separate site YAML; a historical driver log also reported a robot calibration mismatch. The new configuration route is **not yet lab-tested** and does not itself prove the supplied YAML is correct. Do not modify or overwrite the original robot configuration.
+The portable MoveIt launch copy is configured to use `ROBOT_KINEMATICS_FILE` for its robot description, as is the UR driver. The previous local MoveIt launch used default UR kinematics while the driver used a separate site YAML; a historical driver log also reported a robot calibration mismatch. The team reports that the setup was checked in the laboratory; this configuration does not itself prove that a YAML for another robot is correct. Do not modify or overwrite the original robot configuration.
 
 ## 4. Hardware preparation and one-command startup
 
@@ -102,4 +102,5 @@ In the orange window press **Q** to lock the target. In the juicer window press 
 - **Camera unavailable:** verify that exactly one intended D435 is connected and no other program owns it.
 - **Camera TF missing:** verify the configured TF JSON, frame tree and publisher; the launcher does not perform calibration.
 
-Lab verification and outstanding information are listed in `docs/TO_CONFIRM.md`.
+Additional site-specific and reproducibility notes are listed in `docs/TO_CONFIRM.md`.
+
