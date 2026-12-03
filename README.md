@@ -130,6 +130,12 @@ The design also includes a servo linked to a rod. The intended action is for the
 
 *The assembled end effector with the inserted forks and servo mechanism.*
 
+The reference drawing below shows three orthographic views of the 3D-printed structure and overall dimensions derived from the supplied STL. The drawing assumes millimetres; the forks, servo and rod are shown in the assembly photograph above.
+
+![End-effector engineering reference drawing](cad/end_effector/end_effector_engineering_reference.png)
+
+[Download the end-effector engineering drawing (PDF)](cad/end_effector/end_effector_engineering_reference.pdf)
+
 ### Juicer assembly CAD
 
 The team designed the CAD. The supplied juicer collection contains a [SolidWorks assembly](<cad/juicer/assembled_base%20file.SLDASM>), top and bottom SolidWorks parts, a servo horn part and two STEP files. The assembly and the parts are kept together in [`cad/juicer/`](cad/juicer/). These files document the juicer assembly; they do not establish the design or control of the robot-mounted end effector.
@@ -315,6 +321,7 @@ Software and model weights are subject to their applicable licences; the supplie
 ### Script permissions after download
 
 From the repository root, run `chmod +x portable_setup/scripts/camera_tf.sh` before starting the system.
+
 
 
 
