@@ -156,6 +156,41 @@ The project computer uses Ubuntu 22.04.5 LTS, ROS 2 Humble and Python 3.10.12. I
 4. Build and source the ROS workspaces. The build command below requires the course source, ROS dependencies and MoveIt/UR underlays to be present.
 5. Place the orange weights at the configured `model_path`. The juicer ONNX is embedded in the integration script.
 
+### Example installation on Ubuntu 22.04
+
+The commands below provide a starting point for a new Ubuntu workstation. The team ran the system on its laboratory workstation; this example has not been verified as a complete clean-machine installation. Course-specific source packages, calibration and the local ROS overlays are still required.
+
+1. Install [ROS 2 Humble Desktop](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html) using the official instructions. Once its apt repository is configured, install common build and robot packages:
+
+```bash
+sudo apt update
+sudo apt install -y git python3-pip python3-venv python3-colcon-common-extensions \
+  ros-humble-ur ros-humble-moveit ros-humble-ros2-control ros-humble-ros2-controllers
+```
+
+2. Clone this repository, create a Python environment that can access ROS system packages, and install the vision libraries:
+
+```bash
+git clone https://github.com/LeoC638745/MTRN4231-Robotic-Citrus-Juicing.git
+cd MTRN4231-Robotic-Citrus-Juicing
+python3 -m venv --system-site-packages portable_setup/.venv
+portable_setup/.venv/bin/python -m pip install --upgrade pip
+portable_setup/.venv/bin/python -m pip install 'numpy==1.26.4' 'opencv-python==4.11.0.86' \
+  'ultralytics==8.3.225' 'pyrealsense2==2.59.2.11152' 'onnxruntime==1.23.2'
+```
+
+Follow the [PyTorch installation guide](https://pytorch.org/get-started/locally/) to select a PyTorch build appropriate for the workstation and GPU; pip may otherwise select a different build from the lab computer. Follow the [RealSense Linux installation instructions](https://github.com/realsenseai/librealsense/blob/master/doc/distribution_linux.md) for the camera's system setup and USB permissions. The application needs a graphical desktop for its OpenCV windows.
+
+3. Obtain the course workspace and build/source it as described below. Copy `config/site.env.example` to `config/site.env`, set `VISION_PYTHON` to the environment above and provide the site's robot calibration and camera TF. The example configuration is not a universal calibration. Then source ROS and the course workspace and check the environment:
+
+```bash
+source /opt/ros/humble/setup.bash
+# Source the actual course workspace setup before running this check.
+portable_setup/.venv/bin/python -c 'import cv2, numpy, pyrealsense2, ultralytics, onnxruntime, rclpy, tf2_ros, tf2_geometry_msgs, moveit_msgs; print("Imports OK")'
+```
+
+An import check does not verify camera access, robot motion or calibration. See [portable setup instructions](portable_setup/README.md) for the recorded environment, configuration and troubleshooting.
+
 The course workspace can be built with the following command after installing the ROS dependencies and sourcing the appropriate underlays. Replace the path with the actual source directory:
 
 ```bash
@@ -188,7 +223,7 @@ Before starting, connect the robot Ethernet and D435, power on the UR5e, and sel
 bash ./start.sh
 ```
 
-This portable wrapper starts the UR driver, controller, MoveIt, RViz and camera TF, checks readiness, then starts `CV_TO_ROBOT_5.py` with the orange weights. The team confirmed the system operation on the project laboratory setup. The supplied `launch/start_full_system.sh` is a workstation-specific launcher; its internal absolute paths must be adapted before using it elsewhere.
+This portable wrapper starts the UR driver, controller, MoveIt, RViz and camera TF, checks readiness, then starts `CV_TO_ROBOT_5.py` with the orange weights. The team reports that the system and this portable startup method were checked on the project laboratory setup. The supplied `launch/start_full_system.sh` is a workstation-specific launcher; its internal absolute paths must be adapted before using it elsewhere.
 
 The script defaults to `execute_plan=true`; it can send trajectories to a connected robot. Planning-only mode can be requested using `execute_plan:=false`, but the code also publishes removal operations to the planning scene. In that mode, the overhead rescan is not performed, so a preview is not evidence of a full route or successful operation.
 
@@ -280,5 +315,6 @@ Software and model weights are subject to their applicable licences; the supplie
 ### Script permissions after download
 
 From the repository root, run `chmod +x portable_setup/scripts/camera_tf.sh` before starting the system.
+
 
 
