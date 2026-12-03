@@ -141,6 +141,14 @@ The custom end effector holds three inserted forks, secured to the 3D-printed CA
 
 The design also includes a servo linked to a rod. The intended action is for the servo to move the central rod and push the orange off the forks into a bin after juicing. The servo-driven release did not operate by the end of the project; the demonstrated fruit pickup relied on the forks. The rod and servo mechanism were built, but automatic ejection remains future work.
 
+**End-effector components**
+
+| Component | Role and status |
+|---|---|
+| Three forks | Insert into the orange half so the robot can pick it up; the forks are secured to the printed structure with super glue. |
+| 3D-printed structure | Supports the forks and the servo mechanism and connects the assembly to the robot. |
+| Servo and central rod | Intended to push the orange off the forks after use. The release mechanism did not operate by the end of the project. |
+
 ![Photograph of the custom three-fork end effector](assets/end-effector-photo.jpg)
 
 *The assembled end effector with the inserted forks and servo mechanism.*
@@ -336,6 +344,7 @@ Software and model weights are subject to their applicable licences; the supplie
 ### Script permissions after download
 
 From the repository root, run `chmod +x portable_setup/scripts/camera_tf.sh` before starting the system.
+
 
 
 
