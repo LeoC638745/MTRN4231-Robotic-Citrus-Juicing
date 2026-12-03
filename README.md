@@ -270,7 +270,7 @@ A project-management lesson was to establish and demonstrate a minimum viable sy
 | Member | Main area |
 |---|---|
 | Leo | Vision model development |
-| Krishna | robot motion planning |
+| Krishna | robot motion planning, some part of CAD design |
 | Param | CAD design, electronics |
 
 ## Repository structure
